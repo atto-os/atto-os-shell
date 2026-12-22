@@ -1,0 +1,7 @@
+[package]
+name = "attos-shell"
+version = "0.1.0"
+edition = "2021"
+description = "Atto OS shell foundation: command tokenizer and bounded registry"
+
+[dependencies]
