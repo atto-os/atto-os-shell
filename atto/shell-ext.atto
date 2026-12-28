@@ -1,0 +1,22 @@
+# Atto: shell extension sketch
+
+A shell front end for the actor runtime: a line is tokenized, the head
+token selects a registered command, and the result is delivered as an
+event. This file is illustrative — the runtime interpreter for `.atto`
+files lives in atto-os-runtime.
+
+```atto
+// A shell session is just a stream of lines; each line is dispatched
+// by its head token against a bounded registry.
+actor Shell:
+    on line "ls -la":
+        emit ShellResult { command: "ls", args: ["-la"], ok: true }
+    on line "cat notes":
+        emit ShellResult { command: "cat", args: ["notes"], ok: true }
+    on line _:
+        emit ShellResult { command: _, ok: false }  // Unknown
+
+// Quoting is resolved before dispatch: single quotes are literal,
+// double quotes honor backslash escapes, and a trailing escape or an
+// unclosed quote fails closed at tokenize time.
+```
